@@ -1,0 +1,22 @@
+movies db.movies.insertMany([{mid:1, name:"Movie A", producer:"P1", budget:10000000, actors:["Akshay","Ajay"]}, {mid:2, name:"Movie B", producer:"P2", budget:15000000, actors:["Salman"]}, {mid:3, name:"Movie C", producer:"P1", budget:8000000, actors:["Akshay"]}, {mid:4, name:"Movie D", producer:"P3", budget:20000000, actors:["Ranveer"]}, {mid:5, name:"Movie E", producer:"P4", budget:12000000, actors:["Ajay"]}])
+
+producers db.producers.insertMany([{pid:"P1", name:"Producer 1", movie_count:2}, {pid:"P2", name:"Producer 2", movie_count:1}, {pid:"P3", name:"Producer 3", movie_count:1}, {pid:"P4", name:"Producer 4", movie_count:1}, {pid:"P5", name:"Producer 5", movie_count:0}])
+
+actors db.actors.insertMany([{aid:1, actor_name:"Akshay"}, {aid:2, actor_name:"Ajay"}, {aid:3, actor_name:"Ranveer"}, {aid:4, actor_name:"Salman"}, {aid:5, actor_name:"Varun"}])
+
+3) Queries
+a) Display movie with maximum budget
+
+db.movies.find().sort({budget:-1}).limit(1)
+
+b) Display producer names having more than one movie
+
+db.producers.find({movie_count:{$gt:1}})
+
+c) Display actors who worked with "Akshay"
+
+db.movies.find({actors:"Akshay"}, {actors:1, _id:0})
+
+d) Display movies having more than one producer
+
+db.movies.find({producers:{$size:{$gt:1}}})
